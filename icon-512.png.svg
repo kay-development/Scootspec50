@@ -1,0 +1,45 @@
+<svg id="app-brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="w-full h-full" width="512" height="512">
+            <defs>
+              <linearGradient id="ss-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#17253a"/>
+                <stop offset="100%" stop-color="#0b1322"/>
+              </linearGradient>
+              <linearGradient id="ss-orange" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fb923c"/>
+                <stop offset="100%" stop-color="#ea580c"/>
+              </linearGradient>
+              <linearGradient id="ss-steel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9"/>
+                <stop offset="50%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+              <linearGradient id="ss-blue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+            <rect width="256" height="256" rx="54" fill="url(#ss-bg)"/>
+            <path d="M 128 24 A 104 104 0 1 0 128 232" fill="none" stroke="url(#ss-orange)" stroke-width="10" stroke-linecap="round"/>
+            <path d="M 134 24 A 104 104 0 0 1 134 232" fill="none" stroke="url(#ss-blue)" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="128" cy="128" r="82" fill="#0f172a" stroke="url(#ss-steel)" stroke-width="12" stroke-dasharray="14 8"/>
+            <circle cx="128" cy="128" r="68" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+            <g transform="translate(166, 78) rotate(36)">
+              <rect x="-22" y="-36" width="44" height="54" rx="5" fill="url(#ss-steel)" stroke="#0f172a" stroke-width="3"/>
+              <line x1="-22" y1="-22" x2="22" y2="-22" stroke="#0f172a" stroke-width="3"/>
+              <line x1="-22" y1="-13" x2="22" y2="-13" stroke="#0f172a" stroke-width="3"/>
+              <circle cx="0" cy="2" r="8" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
+              <rect x="-8" y="18" width="16" height="44" rx="4" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
+            </g>
+            <g stroke="url(#ss-orange)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="#0f172a">
+              <circle cx="164" cy="176" r="22" fill="#0b1322" stroke="#f97316" stroke-width="6"/>
+              <circle cx="164" cy="176" r="9" fill="#334155" stroke="none"/>
+              <circle cx="80" cy="176" r="24" fill="#0b1322" stroke="#f97316" stroke-width="6"/>
+              <circle cx="80" cy="176" r="10" fill="#334155" stroke="none"/>
+              <path d="M 76 164 L 88 100 L 116 88 L 122 104 L 106 146 L 136 146 L 148 118 L 194 114 L 178 156 L 112 168 Z"/>
+              <path d="M 134 116 C 148 104, 178 104, 194 112 L 184 122 L 142 124 Z" fill="#1e293b"/>
+              <path d="M 88 94 L 104 78 L 134 80" fill="none"/>
+              <polygon points="88,116 105,112 100,128 85,126" fill="#f8fafc" stroke="none"/>
+              <path d="M 150 174 L 190 164 L 192 174 L 154 182 Z" fill="#475569" stroke="#cbd5e1" stroke-width="2.5"/>
+            </g>
+            <text x="196" y="148" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="34" fill="#f97316" stroke="#0b1322" stroke-width="5" paint-order="stroke">50</text>
+          </svg>
