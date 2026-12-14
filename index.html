@@ -3891,7 +3891,6 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -3900,9 +3899,8 @@ self.addEventListener('activate', (event) => {
       Promise.all(
         keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('message', (event) => {
@@ -3951,6 +3949,21 @@ self.addEventListener('fetch', (event) => {
       if (modal) modal.classList.remove('hidden');
     }
 
+    async function checkRemoteVersionOTA() {
+      if (!navigator.onLine) return;
+      try {
+        const res = await fetch(`./index.html?ota_check=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const html = await res.text();
+        const match = html.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+        if (match && match[1] && match[1] !== APP_VERSION) {
+          showOTAUpdateOverlay(waitingSWRegistration);
+        }
+      } catch (e) {
+        // Offline oder Netzwerkfehler ignorieren
+      }
+    }
+
     async function applyAppUpdate() {
       const btn = document.getElementById('ota-install-btn');
       if (btn) {
@@ -3988,6 +4001,7 @@ self.addEventListener('fetch', (event) => {
         });
 
         navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+          waitingSWRegistration = reg;
           if (reg.waiting) {
             showOTAUpdateOverlay(reg);
           }
@@ -4004,13 +4018,17 @@ self.addEventListener('fetch', (event) => {
           document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'visible') {
               reg.update().catch(() => {});
+              checkRemoteVersionOTA();
             }
           });
           setInterval(() => {
             reg.update().catch(() => {});
+            checkRemoteVersionOTA();
           }, 30 * 60 * 1000);
         }).catch(() => {});
       }
+
+      checkRemoteVersionOTA();
     }
 
     function openResetConfirmModal() {
@@ -4168,7 +4186,7 @@ self.addEventListener('fetch', (event) => {
       if (searchInput) {
         searchInput.addEventListener('input', (e) => {
           filters.search = e.target.value;
-          if (clearBtn) clearBtn.classList.toggle('hidden', !filters.search);
+          if (clearBtn) btn.classList.toggle('hidden', !filters.search);
           applyFilters();
         });
       }
