@@ -849,7 +849,7 @@
                 </p>
               </div>
             </div>
-            <span class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.1</span>
+            <span id="app-version-badge" class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.1</span>
           </div>
           <button onclick="handlePWAInstallClick()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
             📲 ScootSpec 50 auf diesem Gerät als App installieren
@@ -3746,6 +3746,10 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
     function renderLogoPreview() {
       const src = document.getElementById('app-brand-logo');
       const target = document.getElementById('playstore-logo-preview');
+      const verBadge = document.getElementById('app-version-badge');
+      if (verBadge && typeof APP_VERSION !== 'undefined') {
+        verBadge.textContent = `v${APP_VERSION}`;
+      }
       if (!src || !target) return;
       const clone = src.cloneNode(true);
       clone.removeAttribute('id');
