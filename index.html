@@ -796,6 +796,19 @@
             </p>
           </div>
 
+          <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-2">
+            <h3 class="text-sm font-bold text-white">4. 25er / Mofa-Prüfbescheinigung &amp; Besonderheiten (25 km/h)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Für einen gedrosselten <strong class="text-orange-400">25-km/h-Mofa-Roller</strong> (bauartbedingte Höchstgeschwindigkeit max. 25 km/h, einsitzig – Sozius nur bei ausdrücklicher Eintragung in den Fahrzeugpapieren/ABE) wird in der Regel eine <strong class="text-white">Mofa-Prüfbescheinigung (§ 5 FeV)</strong> benötigt:
+            </p>
+            <ul class="list-disc list-inside text-xs text-slate-300 space-y-1 leading-relaxed">
+              <li><strong class="text-white">Mindestalter &amp; Ausbildung:</strong> Ab <strong class="text-white">15 Jahren</strong> (Fahrschul-Anmeldung je nach Bundesland oft bis zu 3 Monate vorher möglich); umfasst theoretischen und praktischen Fahrschulunterricht, jedoch keine amtliche Fahrprüfung.</li>
+              <li><strong class="text-white">Ausnahmen:</strong> Wer bereits eine Fahrerlaubnis besitzt (z. B. Klasse AM, A, B, L oder T) oder vor dem <strong class="text-white">01.04.1965</strong> geboren wurde (§ 76 Nr. 3 FeV), benötigt keine zusätzliche Prüfbescheinigung.</li>
+              <li><strong class="text-white">Verkehrsregeln &amp; Helm:</strong> Es gilt <strong class="text-white">Helmpflicht</strong>. Außerorts darf (sofern nicht durch Zeichen 237/240/241 anders geregelt) auf Radwegen gefahren werden, sofern das Zeichen <strong class="text-white">„Mofa frei“</strong> angebracht ist; innerorts gilt grundsätzlich die Fahrbahn (kein Gehweg).</li>
+              <li><strong class="text-white">Manipulation bei 25-km/h-Rollern:</strong> Schon ein Entfernen von Drosselring, CDI-Begrenzer oder Varioring lässt die 25-km/h-Zulassung erlöschen und zieht dieselben Folgen nach sich wie bei 45/50-km/h-Rollern (§ 19 Abs. 2 StVZO, § 21 StVG).</li>
+            </ul>
+          </div>
+
           <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-4 space-y-1">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Haftungsausschluss (Disclaimer)</h3>
             <p class="text-[11px] text-slate-400 leading-relaxed">
@@ -849,7 +862,7 @@
                 </p>
               </div>
             </div>
-            <span id="app-version-badge" class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.1</span>
+            <span id="app-version-badge" class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.2</span>
           </div>
           <button onclick="handlePWAInstallClick()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
             📲 ScootSpec 50 auf diesem Gerät als App installieren
@@ -1158,7 +1171,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.1.1';
+    const APP_VERSION = '1.1.2';
 
     // =========================================================================
     // 1. KOMPRIMIERTE MOTOR-VERERBUNGS-ARCHITEKTUR (ROLLER-ENGINE-PROFILE)
@@ -3883,7 +3896,7 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
     }
 
     function downloadPWAServiceWorker() {
-      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.1';
+      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.2';
 const CORE_ASSETS = [
   './',
   './index.html',
