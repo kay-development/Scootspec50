@@ -853,41 +853,6 @@
           <div id="channels-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- App-Logo & PWA-Dateien -->
-        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-3.5">
-            <div class="flex items-center gap-3.5">
-              <div id="playstore-logo-preview" class="w-16 h-16 rounded-2xl overflow-hidden border border-slate-700 shadow-lg shrink-0"></div>
-              <div class="space-y-1">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-orange-400">App-Logo &amp; PWA-Installation</h3>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                  Installiere ScootSpec 50 auf deinem Startbildschirm oder lade das App-Icon herunter.
-                </p>
-              </div>
-            </div>
-            <span id="app-version-badge" class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.6</span>
-          </div>
-          <button onclick="handlePWAInstallClick()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
-            📲 ScootSpec 50 auf diesem Gerät als App installieren
-          </button>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="downloadLogoPNG(512)" class="bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
-              ↓ App-Icon PNG (512 px)
-            </button>
-            <button onclick="downloadLogoSVG()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold py-2.5 px-3 rounded-xl transition">
-              ↓ Vektor-Logo (SVG)
-            </button>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="downloadPWAManifest()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-bold py-2 px-3 rounded-xl transition">
-              ↓ manifest.json (PWA)
-            </button>
-            <button onclick="downloadPWAServiceWorker()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-bold py-2 px-3 rounded-xl transition">
-              ↓ sw.js (Offline-Worker)
-            </button>
-          </div>
-        </div>
-
         <!-- Impressum, Datenschutz & Reset -->
         <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3 text-xs text-slate-300 leading-relaxed">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Impressum &amp; Datenschutz</h3>
@@ -919,7 +884,42 @@
 
         <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-300">Aktuelle Version</span>
-          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.1.6</span>
+          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.1.7</span>
+        </div>
+
+        <!-- App-Logo & PWA-Dateien -->
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-3.5">
+            <div class="flex items-center gap-3.5">
+              <div id="playstore-logo-preview" class="w-16 h-16 rounded-2xl overflow-hidden border border-slate-700 shadow-lg shrink-0"></div>
+              <div class="space-y-1">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-orange-400">App-Logo &amp; PWA-Installation</h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Installiere ScootSpec 50 auf deinem Startbildschirm oder lade das App-Icon herunter.
+                </p>
+              </div>
+            </div>
+            <span id="app-version-badge" class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.7</span>
+          </div>
+          <button onclick="handlePWAInstallClick()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
+            📲 ScootSpec 50 auf diesem Gerät als App installieren
+          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="downloadLogoPNG(512)" class="bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
+              ↓ App-Icon PNG (512 px)
+            </button>
+            <button onclick="downloadLogoSVG()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold py-2.5 px-3 rounded-xl transition">
+              ↓ Vektor-Logo (SVG)
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="downloadPWAManifest()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-bold py-2 px-3 rounded-xl transition">
+              ↓ manifest.json (PWA)
+            </button>
+            <button onclick="downloadPWAServiceWorker()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-bold py-2 px-3 rounded-xl transition">
+              ↓ sw.js (Offline-Worker)
+            </button>
+          </div>
         </div>
 
         <div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-4 flex items-start gap-3">
@@ -1208,7 +1208,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.1.6';
+    const APP_VERSION = '1.1.7';
 
     // =========================================================================
     // 1. KOMPRIMIERTE MOTOR-VERERBUNGS-ARCHITEKTUR (ROLLER-ENGINE-PROFILE)
@@ -3938,7 +3938,7 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
     }
 
     function downloadPWAServiceWorker() {
-      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.6';
+      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.7';
 const CORE_ASSETS = [
   './',
   './index.html',
