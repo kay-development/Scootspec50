@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scootspec50-v1.2.4';
+const CACHE_NAME = 'scootspec50-v1.3.0';
 const CORE_ASSETS = [
   './',
   './index.html',
