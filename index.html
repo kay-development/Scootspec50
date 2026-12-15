@@ -174,6 +174,10 @@
               <span aria-hidden="true">📲</span>
               <span>Als App installieren</span>
             </button>
+            <button type="button" role="menuitem" onclick="openIOSInstallGuide()" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-slate-100 transition hover:bg-slate-700">
+              <span aria-hidden="true">📱</span>
+              <span>iOS-Installationsanleitung</span>
+            </button>
           </div>
         </div>
       </div>
@@ -896,7 +900,7 @@
 
         <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-300">Aktuelle Version</span>
-          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.1.11</span>
+          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.2.0</span>
         </div>
 
         <div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-4 flex items-start gap-3">
@@ -997,6 +1001,40 @@
         </div>
       </div>
       <button onclick="closePWAInstallModal()" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs py-3 rounded-xl transition">
+        Verstanden
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: IOS-INSTALLATIONSANLEITUNG                         -->
+  <!-- ========================================================= -->
+  <div id="ios-install-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-t-3xl sm:rounded-3xl p-5 space-y-4 slide-up shadow-2xl">
+      <div class="flex items-center justify-between gap-3">
+        <h3 class="text-base font-extrabold text-white">Auf iPhone oder iPad installieren</h3>
+        <button onclick="closeIOSInstallGuide()" class="p-1.5 rounded-full bg-slate-800 text-slate-400 hover:text-white" aria-label="Schließen">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Öffne ScootSpec 50 in <strong class="text-white">Safari</strong>. iOS erlaubt die Installation nicht direkt aus anderen Browsern oder In-App-Browsern.
+      </p>
+      <ol class="space-y-2.5 text-xs text-slate-300">
+        <li class="rounded-xl border border-slate-700 bg-slate-800 p-3.5 leading-relaxed">
+          <strong class="text-orange-400">1.</strong> Tippe in Safari auf <strong class="text-white">Teilen</strong> (Quadrat mit Pfeil nach oben).
+        </li>
+        <li class="rounded-xl border border-slate-700 bg-slate-800 p-3.5 leading-relaxed">
+          <strong class="text-orange-400">2.</strong> Scrolle im Teilen-Menü nach unten und wähle <strong class="text-white">„Zum Home-Bildschirm“</strong>.
+        </li>
+        <li class="rounded-xl border border-slate-700 bg-slate-800 p-3.5 leading-relaxed">
+          <strong class="text-orange-400">3.</strong> Tippe auf <strong class="text-white">„Hinzufügen“</strong>. Falls angeboten, aktiviere <strong class="text-white">„Als Web-App öffnen“</strong>.
+        </li>
+      </ol>
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        Danach findest du ScootSpec 50 mit eigenem Icon auf deinem Home-Bildschirm.
+      </p>
+      <button onclick="closeIOSInstallGuide()" class="w-full rounded-xl bg-orange-500 py-3 text-xs font-bold text-white transition hover:bg-orange-600">
         Verstanden
       </button>
     </div>
@@ -1186,7 +1224,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.1.11';
+    const APP_VERSION = '1.2.0';
 
     // =========================================================================
     // 1. KOMPRIMIERTE MOTOR-VERERBUNGS-ARCHITEKTUR (ROLLER-ENGINE-PROFILE)
@@ -3812,6 +3850,17 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
       if (modal) modal.classList.add('hidden');
     }
 
+    function openIOSInstallGuide() {
+      closeHeaderMenu();
+      const modal = document.getElementById('ios-install-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeIOSInstallGuide() {
+      const modal = document.getElementById('ios-install-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
     function downloadTextFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
       try {
         const blob = new Blob([content], { type: mimeType });
@@ -4234,7 +4283,7 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
       });
 
       // Modals per Klick auf Backdrop schließen (ota-update-modal bleibt bewusst nicht-skippbar!)
-      ['vehicle-modal', 'add-garage-modal', 'complete-task-modal', 'custom-task-modal', 'import-export-modal', 'reset-confirm-modal', 'pwa-install-modal'].forEach(modalId => {
+      ['vehicle-modal', 'add-garage-modal', 'complete-task-modal', 'custom-task-modal', 'import-export-modal', 'reset-confirm-modal', 'pwa-install-modal', 'ios-install-modal'].forEach(modalId => {
         const el = document.getElementById(modalId);
         if (el) {
           el.addEventListener('click', (e) => {
