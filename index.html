@@ -165,7 +165,7 @@
     </header>
 
     <!-- Main Content Area -->
-    <main id="main-content" class="flex-1 overflow-y-auto pb-24 px-4 pt-4">
+    <main id="main-content" class="flex-1 overflow-y-auto overscroll-y-contain pb-24 px-4 pt-4">
 
       <!-- ========================================================= -->
       <!-- TAB 1: MODELLE (SUCHMASKE & DATENBANK A–Z)                -->
@@ -904,10 +904,35 @@
           </div>
         </div>
       </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 7: AUTOMATISCHE APP-AKTUALISIERUNGEN                 -->
+      <!-- ========================================================= -->
+      <section id="tab-update" class="tab-section hidden fade-in space-y-4">
+        <div>
+          <h2 class="text-base font-extrabold text-white">App-Aktualisierung</h2>
+          <p class="text-xs text-slate-400">ScootSpec 50 bleibt automatisch auf dem neuesten Stand</p>
+        </div>
+
+        <div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-4 flex items-start gap-3">
+          <svg class="w-5 h-5 text-orange-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.64 18.36A9 9 0 0018.36 5.64L20 9M4 15l1.64 3.36"/></svg>
+          <div class="space-y-1 text-xs text-orange-100 leading-relaxed">
+            <div class="font-extrabold text-orange-300">Nach unten streichen, um jetzt zu aktualisieren</div>
+            <p class="text-slate-300">
+              Ziehe diesen Bereich nach unten. ScootSpec 50 sucht nach einer neuen Version und installiert verfügbare Aktualisierungen automatisch. Die App startet danach neu; deine gespeicherten Daten bleiben erhalten.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 flex items-center gap-3">
+          <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p id="update-status" class="text-xs text-slate-300" aria-live="polite">Bereit. Streiche nach unten, um nach Aktualisierungen zu suchen.</p>
+        </div>
+      </section>
     </main>
 
-    <!-- Bottom Navigation Bar (6 Hauptbereiche) -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl z-30 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-1.5 py-1.5 grid grid-cols-6 gap-0.5">
+    <!-- Bottom Navigation Bar (7 Hauptbereiche) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-2xl z-30 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-1.5 py-1.5 grid grid-cols-7 gap-0.5">
       <button data-tab="fahrzeuge" onclick="switchTab('fahrzeuge')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-orange-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
         <span class="text-[10px] font-bold mt-0.5">Modelle</span>
@@ -932,6 +957,10 @@
       <button data-tab="haendler" onclick="switchTab('haendler')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
         <span class="text-[10px] font-bold mt-0.5">Händler</span>
+      </button>
+      <button data-tab="update" onclick="switchTab('update')" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7v5h-5M4 17v-5h5m-3.5-2a7 7 0 0112.95-2L20 12M4 12l1.55 4a7 7 0 0012.95-2"/></svg>
+        <span class="text-[10px] font-bold mt-0.5">Update</span>
       </button>
     </nav>
   </div>
@@ -1171,7 +1200,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.1.2';
+    const APP_VERSION = '1.1.3';
 
     // =========================================================================
     // 1. KOMPRIMIERTE MOTOR-VERERBUNGS-ARCHITEKTUR (ROLLER-ENGINE-PROFILE)
@@ -2100,6 +2129,7 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
     let toastTimer = null;
     let deferredInstallPrompt = null;
     let waitingSWRegistration = null;
+    let updateCheckInProgress = false;
 
     // =========================================================================
     // 5. HILFSFUNKTIONEN (ESCAPE, TOAST, TAB-NAVIGATION)
@@ -3896,7 +3926,7 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
     }
 
     function downloadPWAServiceWorker() {
-      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.2';
+      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -3981,6 +4011,76 @@ self.addEventListener('fetch', (event) => {
       }
     }
 
+    async function checkAndInstallAppUpdate() {
+      if (updateCheckInProgress) return;
+      updateCheckInProgress = true;
+      const status = document.getElementById('update-status');
+      if (status) status.textContent = 'Suche nach Aktualisierungen...';
+
+      try {
+        if (!navigator.onLine) {
+          if (status) status.textContent = 'Keine Internetverbindung. Bitte versuche es später erneut.';
+          showToast('Zum Suchen nach Updates wird eine Internetverbindung benötigt.', true);
+          return;
+        }
+
+        let registration = waitingSWRegistration;
+        if (!registration && 'serviceWorker' in navigator) {
+          registration = await navigator.serviceWorker.getRegistration();
+        }
+        if (registration) {
+          waitingSWRegistration = registration;
+          await registration.update();
+          if (registration.waiting) {
+            if (status) status.textContent = 'Aktualisierung gefunden – wird installiert...';
+            await applyAppUpdate();
+            return;
+          }
+
+          const installingWorker = registration.installing;
+          if (installingWorker) {
+            await new Promise((resolve) => {
+              const timeout = setTimeout(() => {
+                installingWorker.removeEventListener('statechange', onStateChange);
+                resolve(false);
+              }, 15000);
+              const onStateChange = () => {
+                if (installingWorker.state === 'installed' || installingWorker.state === 'redundant') {
+                  clearTimeout(timeout);
+                  installingWorker.removeEventListener('statechange', onStateChange);
+                  resolve(installingWorker.state === 'installed');
+                }
+              };
+              installingWorker.addEventListener('statechange', onStateChange);
+              onStateChange();
+            });
+            if (registration.waiting) {
+              if (status) status.textContent = 'Aktualisierung gefunden – wird installiert...';
+              await applyAppUpdate();
+              return;
+            }
+          }
+        }
+
+        const response = await fetch(`./index.html?ota_check=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`Update-Prüfung fehlgeschlagen: HTTP ${response.status}`);
+        const html = await response.text();
+        const match = html.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+        if (match && match[1] && match[1] !== APP_VERSION) {
+          if (status) status.textContent = 'Aktualisierung gefunden – die App wird neu gestartet...';
+          await applyAppUpdate();
+          return;
+        }
+        if (status) status.textContent = 'Du verwendest die aktuelle Version.';
+      } catch (error) {
+        console.warn('Update-Prüfung:', error);
+        if (status) status.textContent = 'Die Aktualisierung konnte nicht geprüft werden. Bitte versuche es erneut.';
+        showToast('Update-Prüfung fehlgeschlagen. Bitte versuche es erneut.', true);
+      } finally {
+        updateCheckInProgress = false;
+      }
+    }
+
     async function applyAppUpdate() {
       const btn = document.getElementById('ota-install-btn');
       if (btn) {
@@ -4004,6 +4104,33 @@ self.addEventListener('fetch', (event) => {
     }
 
     function setupPWASupport() {
+      const main = document.getElementById('main-content');
+      if (main) {
+        let touchStart = null;
+        main.addEventListener('touchstart', (event) => {
+          const updateTab = document.getElementById('tab-update');
+          if (event.touches.length !== 1 || main.scrollTop !== 0 || !updateTab || updateTab.classList.contains('hidden')) {
+            touchStart = null;
+            return;
+          }
+          touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        }, { passive: true });
+
+        main.addEventListener('touchend', (event) => {
+          if (!touchStart) return;
+          const start = touchStart;
+          touchStart = null;
+          if (event.changedTouches.length !== 1) return;
+          const deltaY = event.changedTouches[0].clientY - start.y;
+          const deltaX = Math.abs(event.changedTouches[0].clientX - start.x);
+          if (deltaY > 70 && deltaX < 60) checkAndInstallAppUpdate();
+        }, { passive: true });
+
+        main.addEventListener('touchcancel', () => {
+          touchStart = null;
+        }, { passive: true });
+      }
+
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
