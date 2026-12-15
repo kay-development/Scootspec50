@@ -1,8 +1,9 @@
-const CACHE_NAME = 'scootspec50-v1.1.9';
+const CACHE_NAME = 'scootspec50-v1.1.10';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './icon-192.png',
   './icon-512.png'
 ];
 
