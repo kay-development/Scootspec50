@@ -170,10 +170,6 @@
             </svg>
           </button>
           <div id="header-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-56 rounded-xl border border-slate-700 bg-slate-800 p-1.5 shadow-xl" role="menu" aria-labelledby="header-menu-btn">
-            <button type="button" role="menuitem" onclick="closeHeaderMenu(); handlePWAInstallClick()" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-slate-100 transition hover:bg-slate-700">
-              <span aria-hidden="true">📲</span>
-              <span>Als App installieren</span>
-            </button>
             <button type="button" role="menuitem" onclick="openIOSInstallGuide()" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-slate-100 transition hover:bg-slate-700">
               <span aria-hidden="true">📱</span>
               <span>iOS-Installationsanleitung</span>
@@ -190,6 +186,21 @@
       <!-- TAB 1: MODELLE (SUCHMASKE & DATENBANK A–Z)                -->
       <!-- ========================================================= -->
       <section id="tab-fahrzeuge" class="tab-section fade-in space-y-4">
+        <div id="install-app-banner" class="flex flex-col gap-3 rounded-2xl border border-orange-500/30 bg-orange-500/10 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-start gap-3">
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7 9m5-5l5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/>
+            </svg>
+            <div>
+              <p class="text-xs font-extrabold text-orange-300">ScootSpec 50 als App installieren</p>
+              <p class="mt-0.5 text-[11px] leading-relaxed text-slate-300">Direkt vom Startbildschirm öffnen – kostenlos und ohne App Store.</p>
+            </div>
+          </div>
+          <button type="button" onclick="handlePWAInstallClick()" class="w-full shrink-0 rounded-xl bg-orange-500 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-orange-600 sm:w-auto">
+            App installieren
+          </button>
+        </div>
+
         <div class="relative">
           <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
@@ -900,7 +911,7 @@
 
         <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-300">Aktuelle Version</span>
-          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.2.1</span>
+          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.2.2</span>
         </div>
 
         <div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-4 flex items-start gap-3">
@@ -1224,7 +1235,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.2.1';
+    const APP_VERSION = '1.2.2';
 
     // =========================================================================
     // 1. KOMPRIMIERTE MOTOR-VERERBUNGS-ARCHITEKTUR (ROLLER-ENGINE-PROFILE)
@@ -3815,6 +3826,13 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
       if (updateVersion) updateVersion.textContent = `v${APP_VERSION}`;
     }
 
+    function updateInstallBannerVisibility() {
+      const banner = document.getElementById('install-app-banner');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      if (banner) banner.classList.toggle('hidden', isStandalone);
+    }
+
     function toggleHeaderMenu() {
       const button = document.getElementById('header-menu-btn');
       const menu = document.getElementById('header-menu');
@@ -3839,6 +3857,11 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
         deferredInstallPrompt.userChoice.then(() => {
           deferredInstallPrompt = null;
         }).catch(() => {});
+        return;
+      }
+      if (/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        openIOSInstallGuide();
         return;
       }
       const modal = document.getElementById('pwa-install-modal');
@@ -4210,6 +4233,8 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
       renderShops();
       renderChannels();
       updateAppVersionDisplay();
+      updateInstallBannerVisibility();
+      window.addEventListener('appinstalled', updateInstallBannerVisibility);
       updateMixCalculator();
       updateVarioCalculator();
       updateVarioMix();
