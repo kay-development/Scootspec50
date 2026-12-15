@@ -157,13 +157,25 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="header-install-btn" onclick="handlePWAInstallClick()" class="cursor-pointer inline-flex items-center gap-1 text-xs font-bold bg-orange-500/15 hover:bg-orange-500/25 text-orange-300 px-2.5 py-1.5 rounded-full border border-orange-500/40 transition" title="Als App installieren">
-          <span>📲 App</span>
-        </button>
         <button id="header-garage-badge" onclick="switchTab('wartung')" class="cursor-pointer inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-full border border-slate-700 transition">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="header-garage-count">0</span> Garage
         </button>
+        <div class="relative">
+          <button id="header-menu-btn" type="button" onclick="toggleHeaderMenu()" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 bg-slate-800 text-slate-300 transition hover:bg-slate-700 hover:text-white" aria-label="Menü öffnen" aria-haspopup="menu" aria-controls="header-menu" aria-expanded="false">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="5" r="1.8"/>
+              <circle cx="12" cy="12" r="1.8"/>
+              <circle cx="12" cy="19" r="1.8"/>
+            </svg>
+          </button>
+          <div id="header-menu" class="absolute right-0 top-full z-50 mt-2 hidden w-56 rounded-xl border border-slate-700 bg-slate-800 p-1.5 shadow-xl" role="menu" aria-labelledby="header-menu-btn">
+            <button type="button" role="menuitem" onclick="closeHeaderMenu(); handlePWAInstallClick()" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left text-xs font-semibold text-slate-100 transition hover:bg-slate-700">
+              <span aria-hidden="true">📲</span>
+              <span>Als App installieren</span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -884,7 +896,7 @@
 
         <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 flex items-center justify-between">
           <span class="text-xs font-semibold text-slate-300">Aktuelle Version</span>
-          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.1.8</span>
+          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.1.9</span>
         </div>
 
         <div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-4 flex items-start gap-3">
@@ -902,40 +914,6 @@
           <p id="update-status" class="text-xs text-slate-300" aria-live="polite">Bereit. Streiche nach unten, um nach Aktualisierungen zu suchen.</p>
         </div>
 
-        <!-- App-Logo & PWA-Dateien -->
-        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between gap-3.5">
-            <div class="flex items-center gap-3.5">
-              <div id="playstore-logo-preview" class="w-16 h-16 rounded-2xl overflow-hidden border border-slate-700 shadow-lg shrink-0"></div>
-              <div class="space-y-1">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-orange-400">App-Logo &amp; PWA-Installation</h3>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                  Installiere ScootSpec 50 auf deinem Startbildschirm oder lade das App-Icon herunter.
-                </p>
-              </div>
-            </div>
-            <span id="app-version-badge" class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.8</span>
-          </div>
-          <button onclick="handlePWAInstallClick()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
-            📲 ScootSpec 50 auf diesem Gerät als App installieren
-          </button>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="downloadLogoPNG(512)" class="bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition">
-              ↓ App-Icon PNG (512 px)
-            </button>
-            <button onclick="downloadLogoSVG()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold py-2.5 px-3 rounded-xl transition">
-              ↓ Vektor-Logo (SVG)
-            </button>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="downloadPWAManifest()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-bold py-2 px-3 rounded-xl transition">
-              ↓ manifest.json (PWA)
-            </button>
-            <button onclick="downloadPWAServiceWorker()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 text-xs font-bold py-2 px-3 rounded-xl transition">
-              ↓ sw.js (Offline-Worker)
-            </button>
-          </div>
-        </div>
       </section>
     </main>
 
@@ -1208,7 +1186,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.1.8';
+    const APP_VERSION = '1.1.9';
 
     // =========================================================================
     // 1. KOMPRIMIERTE MOTOR-VERERBUNGS-ARCHITEKTUR (ROLLER-ENGINE-PROFILE)
@@ -3794,89 +3772,27 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
       `).join('');
     }
 
-    function renderLogoPreview() {
-      const src = document.getElementById('app-brand-logo');
-      const target = document.getElementById('playstore-logo-preview');
-      const verBadge = document.getElementById('app-version-badge');
+    function updateAppVersionDisplay() {
       const updateVersion = document.getElementById('update-version');
-      if (verBadge && typeof APP_VERSION !== 'undefined') {
-        verBadge.textContent = `v${APP_VERSION}`;
-      }
-      if (updateVersion && typeof APP_VERSION !== 'undefined') {
-        updateVersion.textContent = `v${APP_VERSION}`;
-      }
-      if (!src || !target) return;
-      const clone = src.cloneNode(true);
-      clone.removeAttribute('id');
-      target.innerHTML = '';
-      target.appendChild(clone);
+      if (updateVersion) updateVersion.textContent = `v${APP_VERSION}`;
     }
 
-    function getSerializedLogoSVG(size = 512) {
-      const src = document.getElementById('app-brand-logo');
-      if (!src) return '';
-      const clone = src.cloneNode(true);
-      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      clone.setAttribute('width', String(size));
-      clone.setAttribute('height', String(size));
-      return new XMLSerializer().serializeToString(clone);
+    function toggleHeaderMenu() {
+      const button = document.getElementById('header-menu-btn');
+      const menu = document.getElementById('header-menu');
+      if (!button || !menu) return;
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      menu.classList.toggle('hidden', isOpen);
+      button.setAttribute('aria-expanded', String(!isOpen));
+      button.setAttribute('aria-label', isOpen ? 'Menü öffnen' : 'Menü schließen');
     }
 
-    function downloadLogoSVG() {
-      try {
-        const svgStr = getSerializedLogoSVG(512);
-        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'scootspec50-logo.svg';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Vektor-Logo (SVG) heruntergeladen');
-      } catch (e) {
-        showToast('SVG-Export fehlgeschlagen', true);
-      }
-    }
-
-    function downloadLogoPNG(size = 512) {
-      try {
-        const svgStr = getSerializedLogoSVG(size);
-        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
-        const svgUrl = URL.createObjectURL(svgBlob);
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, size, size);
-          URL.revokeObjectURL(svgUrl);
-          canvas.toBlob((pngBlob) => {
-            if (!pngBlob) {
-              showToast('PNG-Export fehlgeschlagen', true);
-              return;
-            }
-            const pngUrl = URL.createObjectURL(pngBlob);
-            const a = document.createElement('a');
-            a.href = pngUrl;
-            a.download = 'icon-512.png';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(pngUrl);
-            showToast(`App-Icon (${size}×${size} PNG) heruntergeladen`);
-          }, 'image/png');
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(svgUrl);
-          showToast('PNG-Konvertierung fehlgeschlagen', true);
-        };
-        img.src = svgUrl;
-      } catch (e) {
-        showToast('PNG-Export fehlgeschlagen', true);
-      }
+    function closeHeaderMenu() {
+      const button = document.getElementById('header-menu-btn');
+      const menu = document.getElementById('header-menu');
+      if (menu) menu.classList.add('hidden');
+      if (button) button.setAttribute('aria-expanded', 'false');
+      if (button) button.setAttribute('aria-label', 'Menü öffnen');
     }
 
     function handlePWAInstallClick() {
@@ -3911,95 +3827,6 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
       } catch (e) {
         showToast(`Download von ${filename} fehlgeschlagen`, true);
       }
-    }
-
-    function downloadPWAManifest() {
-      const manifestObj = {
-        name: "ScootSpec 50 – 50ccm Technik, Wartung & Recht",
-        short_name: "ScootSpec 50",
-        description: "50ccm Roller-Datenbank, Wartungsplaner, Diagnose-Assistent, 2T-Gemisch-, Variomatik- & Vergaser-Rechner sowie StVZO-Aufklärung.",
-        start_url: "./",
-        scope: "./",
-        display: "standalone",
-        orientation: "portrait",
-        background_color: "#0f172a",
-        theme_color: "#0f172a",
-        lang: "de",
-        icons: [
-          {
-            src: "./icon-512.png",
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable"
-          }
-        ]
-      };
-      downloadTextFile('manifest.json', JSON.stringify(manifestObj, null, 2), 'application/manifest+json;charset=utf-8');
-    }
-
-    function downloadPWAServiceWorker() {
-      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.8';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-512.png'
-];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
-  );
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-
-  if (url.origin === self.location.origin) {
-    event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return response;
-        })
-        .catch(() => caches.match(event.request))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return response;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
-  );
-});
-`;
-      downloadTextFile('sw.js', swCode, 'application/javascript;charset=utf-8');
     }
 
     function showOTAUpdateOverlay(reg = null) {
@@ -4327,7 +4154,7 @@ self.addEventListener('fetch', (event) => {
       renderGarage();
       renderShops();
       renderChannels();
-      renderLogoPreview();
+      updateAppVersionDisplay();
       updateMixCalculator();
       updateVarioCalculator();
       updateVarioMix();
@@ -4336,6 +4163,17 @@ self.addEventListener('fetch', (event) => {
       updateRaceCalculator();
       renderDiagTree();
       renderTorqueTable();
+
+      const headerMenu = document.getElementById('header-menu');
+      const headerMenuButton = document.getElementById('header-menu-btn');
+      document.addEventListener('click', (event) => {
+        if (!headerMenu?.contains(event.target) && !headerMenuButton?.contains(event.target)) {
+          closeHeaderMenu();
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeHeaderMenu();
+      });
 
       const searchInput = document.getElementById('search-input');
       const clearBtn = document.getElementById('clear-search-btn');
