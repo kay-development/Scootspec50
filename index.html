@@ -865,7 +865,7 @@
                 </p>
               </div>
             </div>
-            <span id="app-version-badge" class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.4</span>
+            <span id="app-version-badge" class="text-[10px] font-bold text-slate-400 bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-full shrink-0">v1.1.5</span>
           </div>
           <button onclick="handlePWAInstallClick()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
             📲 ScootSpec 50 auf diesem Gerät als App installieren
@@ -915,6 +915,11 @@
         <div>
           <h2 class="text-base font-extrabold text-white">App-Aktualisierung</h2>
           <p class="text-xs text-slate-400">ScootSpec 50 bleibt automatisch auf dem neuesten Stand</p>
+        </div>
+
+        <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-4 flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-300">Aktuelle Version</span>
+          <span id="update-version" class="text-xs font-extrabold text-orange-400">v1.1.5</span>
         </div>
 
         <div class="bg-orange-500/10 border border-orange-500/30 rounded-2xl p-4 flex items-start gap-3">
@@ -1203,7 +1208,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.1.4';
+    const APP_VERSION = '1.1.5';
 
     // =========================================================================
     // 1. KOMPRIMIERTE MOTOR-VERERBUNGS-ARCHITEKTUR (ROLLER-ENGINE-PROFILE)
@@ -3793,8 +3798,12 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
       const src = document.getElementById('app-brand-logo');
       const target = document.getElementById('playstore-logo-preview');
       const verBadge = document.getElementById('app-version-badge');
+      const updateVersion = document.getElementById('update-version');
       if (verBadge && typeof APP_VERSION !== 'undefined') {
         verBadge.textContent = `v${APP_VERSION}`;
+      }
+      if (updateVersion && typeof APP_VERSION !== 'undefined') {
+        updateVersion.textContent = `v${APP_VERSION}`;
       }
       if (!src || !target) return;
       const clone = src.cloneNode(true);
@@ -3929,7 +3938,7 @@ Zongshen|ZS50QT-4 / Cab 50 / Wind 50|2007–2015|GY6_4T|
     }
 
     function downloadPWAServiceWorker() {
-      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.4';
+      const swCode = `const CACHE_NAME = 'scootspec50-v1.1.5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -4333,7 +4342,7 @@ self.addEventListener('fetch', (event) => {
       if (searchInput) {
         searchInput.addEventListener('input', (e) => {
           filters.search = e.target.value;
-          if (clearBtn) btn.classList.toggle('hidden', !filters.search);
+          if (clearBtn) clearBtn.classList.toggle('hidden', !filters.search);
           applyFilters();
         });
       }
